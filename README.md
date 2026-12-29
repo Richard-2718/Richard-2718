@@ -10,9 +10,13 @@ I study how strain in an optical fiber reveals its 3D shape and how robots use f
 
 A fiber can twist without moving its centerline. How much of that twist does a reconstruction mistake for bending?
 
+[![Torsion-compensated Bishop reconstruction compared with a simulated centerline. The tip error in this frame is 22.89 mm.](https://raw.githubusercontent.com/Richard-2718/fiber-shape-methods/main/figures/method-06.png)](https://github.com/Richard-2718/fiber-shape-methods/blob/main/figures/README.md#method-06)
+
+*One simulated frame with bending, twist and noise. The dotted line connects the reference and reconstructed tips. The shaded band shows the middle 80% of position errors at each station across 216 frames.*
+
 I tested **11 MATLAB solvers and two PyTorch models** on 24 simulated motion paths. The torsion-compensated Bishop method had an ideal reference core and knew the twist direction. Even so, adding 5 microstrain of noise per outer core raised its mean trajectory RMSE from **0.001 to 12.8 mm**. The stretch signal it used to estimate twist peaked at just 1.04 microstrain.
 
-[Compare all 13 methods](https://github.com/Richard-2718/fiber-shape-methods#motion-results) · [Inspect the sensor model](https://github.com/Richard-2718/fiber-shape-methods/blob/main/EXPERIMENT.md#what-the-cores-measure) · [Run the experiment](https://github.com/Richard-2718/fiber-shape-methods#quick-start)
+[View all 13 reconstructions](https://github.com/Richard-2718/fiber-shape-methods/tree/main/figures) · [Compare errors](https://github.com/Richard-2718/fiber-shape-methods#motion-results) · [Inspect the sensor model](https://github.com/Richard-2718/fiber-shape-methods/blob/main/EXPERIMENT.md#what-the-cores-measure) · [Run the experiment](https://github.com/Richard-2718/fiber-shape-methods#quick-start)
 
 Two browser experiments let you explore the geometry and the optical readout separately.
 
