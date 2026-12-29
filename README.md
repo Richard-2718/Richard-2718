@@ -1,54 +1,48 @@
 # Zhuofan Deng
 
-I study how to recover the shape of a flexible fiber from strain measurements, and how robots use feedback to control motion. My projects combine optical sensing, curve geometry and robot learning.
+I study how strain in an optical fiber reveals its 3D shape and how robots use feedback to control motion. I build simulations and interactive experiments to test those ideas.
 
-[Shape sensing](#fiber-shape-sensing) · [Robot learning](#robot-learning) · [Interactive experiments](#interactive-experiments) · [Presentation tools](#presentation-tools)
+[Shape sensing](#fiber-shape-sensing) · [Robot learning](#robot-learning) · [Interactive optics](#interactive-optics-and-arrays) · [Tools](#presentation-tools)
 
 ## Fiber shape sensing
 
-### [Reconstructing a 3D curve from three outer cores](https://github.com/Richard-2718/fiber-shape-reconstruction)
+### [13 methods for 3D fiber shape reconstruction](https://github.com/Richard-2718/fiber-shape-methods)
 
-A fiber can twist without changing its centerline. The resulting rotation changes what the cores measure. I compared **13 methods** on the same **150 simulated shapes** to see how twist changes the reconstruction.
+A fiber can twist without moving its centerline. How much of that twist does a reconstruction mistake for bending?
 
-[![Simulated centerlines across a bending cycle, core rotation and tip displacement](https://raw.githubusercontent.com/Richard-2718/fiber-shape-reconstruction/main/comparison/figures/motion.png)](https://github.com/Richard-2718/fiber-shape-reconstruction#how-the-comparison-works)
+I tested **11 MATLAB solvers and two PyTorch models** on 24 simulated motion paths. The torsion-compensated Bishop method had an ideal reference core and knew the twist direction. Even so, adding 5 microstrain of noise per outer core raised its mean trajectory RMSE from **0.001 to 12.8 mm**. The stretch signal it used to estimate twist peaked at just 1.04 microstrain.
 
-The most accurate method depends on what the instrument can measure. Torsion-compensated Bishop achieved **11.49 mm** mean trajectory RMSE with an ideal reference core and known twist direction. When I withheld those inputs, Kalman–Bishop led at **12.64 mm**.
+[Compare all 13 methods](https://github.com/Richard-2718/fiber-shape-methods#motion-results) · [Inspect the sensor model](https://github.com/Richard-2718/fiber-shape-methods/blob/main/EXPERIMENT.md#what-the-cores-measure) · [Run the experiment](https://github.com/Richard-2718/fiber-shape-methods#quick-start)
 
-[Method guide](https://github.com/Richard-2718/fiber-shape-reconstruction#how-the-methods-work) · [Nine conditions](https://github.com/Richard-2718/fiber-shape-reconstruction#results-by-condition) · [Reproduce in MATLAB and PyTorch](https://github.com/Richard-2718/fiber-shape-reconstruction/blob/main/comparison/MOTION.md)
+Two browser experiments let you explore the geometry and the optical readout separately.
+
+| [Bend a 3D curve](https://richard-2718.github.io/curve-reconstruction-demo/?lang=en) | [Explore OFDR ranging](https://richard-2718.github.io/ofdr-range-demo/?lang=en) |
+| --- | --- |
+| [![Two projections of a curve reconstructed from curvature and torsion](https://raw.githubusercontent.com/Richard-2718/curve-reconstruction-demo/main/projection.png)](https://richard-2718.github.io/curve-reconstruction-demo/?lang=en) | [![Simulated optical return before and after frequency resampling](https://raw.githubusercontent.com/Richard-2718/ofdr-range-demo/main/comparison.png)](https://richard-2718.github.io/ofdr-range-demo/?lang=en) |
+| Change the torsion and watch the side view. [Source](https://github.com/Richard-2718/curve-reconstruction-demo) | Compare peaks before and after resampling. [Source](https://github.com/Richard-2718/ofdr-range-demo) |
 
 ## Robot learning
 
 ### [Locomotion and manipulation in Isaac Lab](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions)
 
-I trained three seeds per recipe and tested frozen policies in Isaac Sim. These figures use body poses recorded during simulation.
+I trained policies with three random seeds per recipe and evaluated them in simulation. Two comparisons changed how I interpreted success.
 
-[![Five poses over 1.2 seconds of Humanoid locomotion](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/releases/download/v2.0.0/biped-2495.png)](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/humanoid)
+[![Five recorded poses over 1.2 seconds of simulated humanoid locomotion](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/releases/download/v2.0.0/biped-2495.png)](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/humanoid)
 
-**Humanoid** walked farther after longer training, from 69.37 to 83.08 m on average. When I masked foot forces and moments, the same comparison reversed. [Ant](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/ant) showed why measuring distance matters even when a policy stays upright.
+**Humanoid.** Longer training increased mean walking distance from 69.37 to 83.08 m. Masking foot forces and moments reversed the comparison. The [Ant experiments](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/ant) also show how a robot can stay upright while making little progress.
 
-[![A Franka Panda approaches the handle, closes its gripper and pulls the upper drawer](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/releases/download/v2.0.0/franka-pull.png)](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/franka)
+[![A simulated Franka Panda grasps a handle and opens a drawer](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/releases/download/v2.0.0/franka-pull.png)](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/franka)
 
-**Franka Panda** learned to finish a partial demonstration. Keeping the last demonstrated velocity also opened the drawer. The [nine controller tests](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/franka) show how much a simple motion rule can explain.
+**Franka Panda.** A learned policy finished opening a drawer after a partial demonstration. Continuing at the last demonstrated velocity also worked. [Compare nine controller tests](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/tree/main/projects/franka).
 
-[Run locally](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/blob/main/REPRODUCING.md) · [Seed results](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/blob/main/RESULTS.md) · [Static figures](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/releases/tag/v2.0.0)
+[Reproduce the runs](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/blob/main/REPRODUCING.md) · [Results by seed](https://github.com/Richard-2718/isaaclab-robot-rl-reproductions/blob/main/RESULTS.md)
 
-## Interactive experiments
+## Interactive optics and arrays
 
-| [3D curve reconstruction](https://richard-2718.github.io/curve-reconstruction-demo/?lang=en) | [Optical fiber reflectometry](https://richard-2718.github.io/ofdr-range-demo/?lang=en) |
-| --- | --- |
-| [![Two projections of a reconstructed centerline](https://raw.githubusercontent.com/Richard-2718/curve-reconstruction-demo/main/projection.png)](https://richard-2718.github.io/curve-reconstruction-demo/?lang=en) | [![A simulated optical return before and after resampling](https://raw.githubusercontent.com/Richard-2718/ofdr-range-demo/main/comparison.png)](https://richard-2718.github.io/ofdr-range-demo/?lang=en) |
-
-Open a lab in your browser to change parameters and export the data. The four optics labs support English and Chinese. Use **Copy link** to share the parameters.
-
-| Live demo | Try this | Model |
-| --- | --- | --- |
-| [**3D curve reconstruction**](https://richard-2718.github.io/curve-reconstruction-demo/?lang=en) | Set the torsion of the final segment to zero. Check the side view to see the curve return to a plane. | [Frenet–Serret equations](https://github.com/Richard-2718/curve-reconstruction-demo) |
-| [**OFDR fiber ranging**](https://richard-2718.github.io/ofdr-range-demo/?lang=en) | Compare the raw and resampled peaks, then change the bandwidth to see how it affects the distance bins. | [Frequency resampling](https://github.com/Richard-2718/ofdr-range-demo) |
-| [**10× zoom lens**](https://richard-2718.github.io/finite-conjugate-zoom/?lang=en) | Play the 4–40 mm sweep. Watch the front group reverse direction while the sensor stays fixed. | [Paraxial optics](https://github.com/Richard-2718/finite-conjugate-zoom) |
-| [**Singlet ray tracer**](https://richard-2718.github.io/singlet-ray-tracer/?lang=en) | Find the smallest RMS spot, then change the wavelength without moving the sensor. | [Spherical refraction](https://github.com/Richard-2718/singlet-ray-tracer) |
-| [**Array Factor Lab**](https://richard-2718.github.io/array-factor-lab/?lang=en) | Steer the beam to 30°. Reduce the spacing from 0.80 to 0.66 wavelengths and watch the second beam disappear. | [Array factor](https://github.com/Richard-2718/array-factor-lab) |
+- [**10× zoom lens**](https://richard-2718.github.io/finite-conjugate-zoom/?lang=en) · Sweep from 4 to 40 mm and watch the front group reverse direction. [Source](https://github.com/Richard-2718/finite-conjugate-zoom)
+- [**Singlet ray tracer**](https://richard-2718.github.io/singlet-ray-tracer/?lang=en) · Find the smallest RMS spot, then change the wavelength while keeping the sensor fixed. [Source](https://github.com/Richard-2718/singlet-ray-tracer)
+- [**Array Factor Lab**](https://richard-2718.github.io/array-factor-lab/?lang=en) · Steer the beam to 30° and reduce element spacing until the second beam disappears. [Source](https://github.com/Richard-2718/array-factor-lab)
 
 ## Presentation tools
 
-- [Slide Proofsheet](https://github.com/Richard-2718/slide-proofsheet) turns exported slides into contact sheets and flags objects that extend past the edge of a slide when layout coordinates are available.
-- [PPT Deck Builder](https://github.com/Richard-2718/ppt-deck-builder-skill) helps structure academic presentations and paper discussions.
+[Slide Proofsheet](https://github.com/Richard-2718/slide-proofsheet) creates contact sheets and flags off-slide objects when layout coordinates are available. [PPT Deck Builder](https://github.com/Richard-2718/ppt-deck-builder-skill) helps organize research talks and paper discussions.
